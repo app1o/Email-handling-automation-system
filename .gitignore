@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+
+# Packaging
+build/
+dist/
+*.egg-info/
+
+# IDEs
+.vscode/
+.idea/
+
+# Local config
+.env
+data/token.json
+*.sqlite
+*.db
+client_secret_765868473761-adi0nuhum1mb3enk8roips2q9tbo3qq2.apps.googleusercontent.com.json
+
+# Logs
+*.log
+
+# PySide caching
+*.rcc

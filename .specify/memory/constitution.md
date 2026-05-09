@@ -1,50 +1,85 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Version change: none → 1.0.0
+Added principles:
+  - Desktop Product Integrity
+  - Platform-Aligned UX
+  - Quality & Safety First
+  - Maintainability & Modular Architecture
+  - Release Discipline & Observable Stability
+Added sections:
+  - Desktop App Constraints
+  - Development Workflow
+Removed sections:
+  - none
+Templates requiring updates:
+  - .specify/templates/plan-template.md ✅ reviewed
+  - .specify/templates/spec-template.md ✅ reviewed
+  - .specify/templates/tasks-template.md ✅ reviewed
+Follow-up TODOs:
+  - none
+-->
+# Desktop Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Desktop Product Integrity
+Every feature MUST deliver a responsive, stable desktop experience with clear window states,
+keyboard support, accessible controls, and consistent native behavior across supported OS
+families. The product must behave like a first-class desktop application rather than a
+repackaged web page.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Platform-Aligned UX
+Design decisions MUST align with desktop interaction patterns: predictable menus, resizable
+windows, focus-driven navigation, keyboard shortcuts, drag-and-drop, and unobtrusive
+notifications. Visual and interaction choices MUST be tested on the target desktop platform(s)
+to ensure they are intuitive for desktop users.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Quality & Safety First
+Every release MUST be backed by reproducible tests, failure handling, crash resilience, and
+data protection. Regression coverage is mandatory for core workflows, and user-facing errors
+must be recoverable without data loss.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Maintainability & Modular Architecture
+The codebase MUST be organized into well-defined modules with clear ownership of UI,
+data, and platform integration layers. Components should be reusable, dependencies explicit,
+and changes should minimize cross-cutting impact.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Release Discipline & Observable Stability
+Versioning, change review, and runtime diagnostics MUST be part of every desktop build.
+Every feature change MUST include a review of compatibility, upgrade behavior, and observable
+health signals so that quality can be measured and validated after shipping.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Desktop App Constraints
+The application MUST be developed as a desktop-first product. This constitution requires:
+- A desktop installation/update model appropriate for the supported platforms.
+- Local state persistence that is safe, recoverable, and respects user privacy.
+- Offline or intermittent connectivity behavior defined for expected workflows.
+- Explicit handling of window lifecycle, system notifications, and platform-specific APIs.
+- No mobile-only or server-only assumptions; desktop context is the authoritative target.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Development Workflow
+All work MUST begin with a `.specify` feature definition and proceed through spec, plan, and
+task phases before implementation. Reviews MUST verify:
+- architecture decisions against the constitution principles,
+- user scenarios for desktop interaction and error recovery,
+- test coverage for regression and edge cases,
+- documentation of platform constraints and deployment expectations.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Pull requests MUST include a short constitution compliance note citing the applicable
+principles and any deviations requiring approval.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This constitution is the authoritative guide for desktop application development in this
+project. Amendments require a documented change rationale, review by the team steward or
+project owner, and an update to this file.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- Changes to principle definitions, new mandatory constraints, or added governance sections
+  require a version MAJOR bump.
+- New guidance, added sections, or materially expanded requirements require a version MINOR
+  bump.
+- Clarifications, wording improvements, and non-substantive refinements require a version
+  PATCH bump.
+- Every PR touching product behavior MUST confirm constitution compliance in its review
+  checklist.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-05-08 | **Last Amended**: 2026-05-08

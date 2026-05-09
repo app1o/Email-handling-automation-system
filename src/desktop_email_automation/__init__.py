@@ -1,0 +1,1 @@
+"""Desktop Email Automation package."""
