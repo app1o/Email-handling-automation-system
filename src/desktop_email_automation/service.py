@@ -83,7 +83,7 @@ class AutomationService:
                 continue
 
             prompt = (
-                "Compose a polite email reply to the following message. "
+                "Compose a polite email reply to the following message and just give me the reply and nothing else ,no extra work just the reply to,my name is Apple: "
                 f"Original subject: {parsed.get('subject')}\n"
                 f"Original sender: {parsed.get('sender')}\n\n"
                 f"Message: {parsed.get('body') or parsed.get('snippet')}"
